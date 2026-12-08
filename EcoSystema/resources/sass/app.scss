@@ -1,0 +1,27 @@
+// Eco Systema Bootstrap 5 Theme Variables (PRD Bagian 16.2)
+$primary: #166534; // Forest Green
+$success: #10B981; // Emerald
+$body-bg: #F8FAFC; // Off White
+$body-color: #1E293B; // Dark Slate
+$font-family-sans-serif: "Plus Jakarta Sans", system-ui, sans-serif;
+$font-size-base: 0.875rem; // 14px clean UI base
+$line-height-base: 1.5;
+$h1-font-size: 1.55rem;
+$h2-font-size: 1.3rem;
+$h3-font-size: 1.12rem;
+$h4-font-size: 1rem;
+$h5-font-size: 0.92rem;
+$h6-font-size: 0.85rem;
+$border-radius: .65rem;
+$border-radius-lg: .875rem;
+$btn-border-radius: .65rem;
+$card-border-radius: .875rem;
+$card-border-color: #E2E8F0;
+$table-cell-padding-y: 0.55rem;
+$table-cell-padding-x: 0.75rem;
+$badge-font-size: 0.7rem;
+
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+@import "leaflet/dist/leaflet.css";
+@import "datatables.net-bs5/css/dataTables.bootstrap5.min.css";
