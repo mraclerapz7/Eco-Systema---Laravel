@@ -1,5 +1,6 @@
 import L from 'leaflet';
 
+// Inisialisasi peta Leaflet untuk menampilkan titik pengumpulan, laporan sampah, dan picker koordinat
 window.initEcoMap = function initEcoMap(containerId, points = [], reports = [], options = {}) {
     const el = document.getElementById(containerId);
     if (!el) return null;
@@ -24,6 +25,7 @@ window.initEcoMap = function initEcoMap(containerId, points = [], reports = [], 
         iconAnchor: [13, 13],
     });
 
+    // Pin hijau untuk titik pengumpulan dan oranye untuk laporan sampah
     const emeraldIcon = createPinIcon('#10B981');
     const coralIcon = createPinIcon('#F97316');
 
@@ -65,6 +67,7 @@ window.initEcoMap = function initEcoMap(containerId, points = [], reports = [], 
         markers.push({ type: 'report', data: report, marker });
     });
 
+    // Mode picker: klik peta untuk mengisi input koordinat latitude & longitude otomatis
     if (options.picker && options.latInput && options.lngInput) {
         const latField = document.getElementById(options.latInput);
         const lngField = document.getElementById(options.lngInput);

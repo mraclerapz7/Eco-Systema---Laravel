@@ -13,6 +13,7 @@ use Illuminate\View\View;
 
 class WasteReportController extends Controller
 {
+    // Menampilkan daftar laporan penumpukan sampah dari pengguna
     public function index(Request $request): View
     {
         $allowedSorts = ['created_at', 'title', 'status'];
@@ -31,6 +32,7 @@ class WasteReportController extends Controller
         return view('admin.reports.index', compact('reports', 'staffList'));
     }
 
+    // Menampilkan detail laporan sampah beserta opsi penugasan staff
     public function show(WasteReport $report): View
     {
         $report->load(['user', 'category', 'assignedStaff', 'verifier']);
@@ -39,6 +41,7 @@ class WasteReportController extends Controller
         return view('admin.reports.show', compact('report', 'staffList'));
     }
 
+    // Memperbarui status laporan, penugasan staff, dan catatan admin
     public function update(UpdateWasteReportRequest $request, WasteReport $report): RedirectResponse
     {
         $data = $request->validated();

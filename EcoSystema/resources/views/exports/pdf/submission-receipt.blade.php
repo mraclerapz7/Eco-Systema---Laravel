@@ -1,3 +1,4 @@
+{{-- Template PDF bukti tanda terima setoran sampah untuk user --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>

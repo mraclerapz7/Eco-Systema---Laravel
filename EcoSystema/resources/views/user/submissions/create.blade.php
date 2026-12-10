@@ -1,3 +1,4 @@
+{{-- Halaman formulir pengajuan setor sampah baru --}}
 @extends('layouts.user')
 
 @section('title', 'Setor Sampah Baru — Eco Systema')

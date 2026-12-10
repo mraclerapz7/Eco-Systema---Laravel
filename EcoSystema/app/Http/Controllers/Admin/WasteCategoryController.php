@@ -12,6 +12,7 @@ use Illuminate\View\View;
 
 class WasteCategoryController extends Controller
 {
+    // Menampilkan daftar kategori sampah dengan filter dan jumlah pemakaian
     public function index(Request $request): View
     {
         $allowedSorts = ['name', 'coins_per_kg', 'is_active'];
@@ -28,6 +29,7 @@ class WasteCategoryController extends Controller
         return view('admin.categories.index', compact('categories'));
     }
 
+    // Menyimpan kategori sampah baru dengan ikon default jika kosong
     public function store(StoreWasteCategoryRequest $request): RedirectResponse
     {
         WasteCategory::create([
@@ -39,6 +41,7 @@ class WasteCategoryController extends Controller
         return back()->with('success', 'Kategori sampah berhasil ditambahkan.');
     }
 
+    // Memperbarui data kategori sampah
     public function update(UpdateWasteCategoryRequest $request, WasteCategory $category): RedirectResponse
     {
         $category->update($request->validated());
@@ -46,6 +49,7 @@ class WasteCategoryController extends Controller
         return back()->with('success', 'Kategori sampah berhasil diperbarui.');
     }
 
+    // Menonaktifkan kategori jika sudah pernah dipakai, atau menghapus permanen
     public function destroy(WasteCategory $category): RedirectResponse
     {
         if ($category->submissions()->exists() || $category->reports()->exists()) {

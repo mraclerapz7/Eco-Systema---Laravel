@@ -1,3 +1,4 @@
+{{-- Halaman daftar riwayat laporan sampah yang dikirim oleh user --}}
 @extends('layouts.user')
 
 @section('title', 'Laporan Sampah Saya — Eco Systema')

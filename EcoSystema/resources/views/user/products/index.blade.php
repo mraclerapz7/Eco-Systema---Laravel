@@ -1,3 +1,4 @@
+{{-- Halaman daftar produk jualan milik user dan status moderasinya --}}
 @extends('layouts.user')
 
 @section('title', 'Produk Saya — Eco Systema')

@@ -23,6 +23,7 @@ class SubmissionsExport implements FromQuery, WithHeadings, WithMapping, ShouldA
             ->when($this->filters['collection_point_id'] ?? null, fn ($q, $p) => $q->where('collection_point_id', $p))
             ->when($this->filters['waste_category_id'] ?? null, fn ($q, $c) => $q->where('waste_category_id', $c))
             ->when($this->filters['user_id'] ?? null, fn ($q, $u) => $q->where('user_id', $u))
+            ->when($this->filters['inspected_by'] ?? null, fn ($q, $s) => $q->where('inspected_by', $s))
             ->when($this->filters['search'] ?? null, fn ($q, $term) => $q->where('code', 'like', "%{$term}%"))
             ->when($this->filters['date_from'] ?? null, fn ($q, $d) => $q->whereDate('created_at', '>=', $d))
             ->when($this->filters['date_to'] ?? null, fn ($q, $d) => $q->whereDate('created_at', '<=', $d))

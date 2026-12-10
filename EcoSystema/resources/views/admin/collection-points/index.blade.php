@@ -1,3 +1,4 @@
+{{-- Halaman manajemen master titik pengumpulan (Bank Sampah) dan koordinatnya --}}
 @extends('layouts.admin')
 
 @section('title', 'Lokasi Pengumpulan — Admin Eco Systema')

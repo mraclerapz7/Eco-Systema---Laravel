@@ -1,3 +1,4 @@
+{{-- Komponen modal konfirmasi aksi (form POST/DELETE/PUT) --}}
 @props([
     'id',
     'title' => 'Konfirmasi Tindakan',

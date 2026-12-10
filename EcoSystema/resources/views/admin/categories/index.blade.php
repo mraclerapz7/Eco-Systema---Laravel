@@ -1,3 +1,4 @@
+{{-- Halaman manajemen master kategori sampah dan tarif Eco Coins per kilogram --}}
 @extends('layouts.admin')
 
 @section('title', 'Kategori Sampah — Admin Eco Systema')

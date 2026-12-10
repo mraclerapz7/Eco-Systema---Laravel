@@ -14,6 +14,7 @@ class WalletService
         protected SettingService $settings
     ) {}
 
+    // Mengonversi Eco Coins menjadi saldo IDR sesuai kurs sistem di dalam transaksi
     public function convertCoins(User $user, float $coins): EcoTransaction
     {
         $coinRate = $this->settings->getCoinRate();
@@ -29,7 +30,7 @@ class WalletService
 
             $rupiah = round($coins * $coinRate, 2);
 
-            // Golden rule: update wallet ONLY via ledger insert (trigger T2 updates eco_wallets)
+            // Saldo dompet selalu diubah lewat insert ledger (trigger T2 memperbarui eco_wallets)
             return EcoTransaction::create([
                 'wallet_id' => $wallet->id,
                 'type' => 'convert',
@@ -41,6 +42,7 @@ class WalletService
         });
     }
 
+    // Mencatat mutasi koin/saldo ke buku besar eco_transactions (otomatis buat wallet jika belum ada)
     public function creditLedger(
         int $userId,
         string $type,

@@ -1,3 +1,4 @@
+{{-- Layout utama portal User (navbar atas dengan menu fitur dan chip Eco Coins) --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>

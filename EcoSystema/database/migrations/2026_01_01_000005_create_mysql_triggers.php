@@ -95,6 +95,7 @@ return new class extends Migration
                 END;
             ");
         } elseif (DB::getDriverName() === 'sqlite') {
+            // Versi SQLite (untuk pengujian/PHPUnit) yang mencerminkan aturan trigger T1-T7 di atas
             $this->down();
 
             DB::unprepared("

@@ -1,3 +1,4 @@
+{{-- Halaman beranda publik: hero section, statistik dampak, kategori, dan produk unggulan --}}
 @extends('layouts.guest')
 
 @section('title', 'Eco Systema — Turn Your Waste Into Rewards')
@@ -199,7 +200,7 @@
         </div>
 
         @if($categories->isNotEmpty())
-            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 reveal-up" style="border-left: 4px solid #F59E0B !important;">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 reveal-up">
                 <div class="row align-items-center gy-3">
                     <div class="col-lg-7">
                         <div class="d-flex justify-content-between align-items-center mb-2">

@@ -19,6 +19,7 @@ class WithdrawalController extends Controller
 {
     public function __construct(protected WithdrawalService $service) {}
 
+    // Menampilkan daftar pengajuan penarikan saldo dan ringkasan nominal per status
     public function index(Request $request): View
     {
         $allowedSorts = ['created_at', 'amount', 'status'];
@@ -46,6 +47,7 @@ class WithdrawalController extends Controller
         return view('admin.withdrawals.index', compact('withdrawals', 'summary'));
     }
 
+    // Memproses persetujuan atau penolakan pengajuan withdraw oleh admin
     public function process(ProcessWithdrawalRequest $request, WithdrawalRequest $withdrawal): RedirectResponse
     {
         Gate::authorize('process-withdrawal');
@@ -59,6 +61,7 @@ class WithdrawalController extends Controller
         return back()->with('success', 'Permintaan withdraw #' . $withdrawal->id . ' berhasil diperbarui.');
     }
 
+    // Mengunduh data pengajuan withdraw dalam format Excel
     public function export(Request $request)
     {
         return Excel::download(
@@ -67,6 +70,7 @@ class WithdrawalController extends Controller
         );
     }
 
+    // Mengunduh laporan pengajuan withdraw dalam format PDF
     public function pdf(Request $request)
     {
         $withdrawals = WithdrawalRequest::with('user')

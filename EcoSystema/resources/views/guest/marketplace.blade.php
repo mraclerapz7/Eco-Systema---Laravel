@@ -1,3 +1,4 @@
+{{-- Halaman publik katalog produk daur ulang dan preloved --}}
 @extends('layouts.guest')
 
 @section('title', 'Marketplace Publik — Eco Systema')

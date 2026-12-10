@@ -12,6 +12,7 @@ use Illuminate\View\View;
 
 class CollectionPointController extends Controller
 {
+    // Menampilkan daftar titik pengumpulan dengan filter dan pencarian
     public function index(Request $request): View
     {
         $allowedSorts = ['name', 'is_active', 'created_at'];
@@ -28,6 +29,7 @@ class CollectionPointController extends Controller
         return view('admin.collection-points.index', compact('points'));
     }
 
+    // Menyimpan titik pengumpulan baru dalam status aktif
     public function store(StoreCollectionPointRequest $request): RedirectResponse
     {
         WasteCollectionPoint::create([
@@ -38,6 +40,7 @@ class CollectionPointController extends Controller
         return back()->with('success', 'Lokasi pengumpulan baru berhasil ditambahkan.');
     }
 
+    // Memperbarui data titik pengumpulan
     public function update(UpdateCollectionPointRequest $request, WasteCollectionPoint $collectionPoint): RedirectResponse
     {
         $collectionPoint->update($request->validated());
@@ -45,6 +48,7 @@ class CollectionPointController extends Controller
         return back()->with('success', 'Lokasi pengumpulan berhasil diperbarui.');
     }
 
+    // Menonaktifkan lokasi jika sudah punya riwayat/staff, atau menghapus permanen
     public function destroy(WasteCollectionPoint $collectionPoint): RedirectResponse
     {
         if ($collectionPoint->submissions()->exists() || $collectionPoint->staff()->exists()) {

@@ -14,6 +14,7 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
+    // Menampilkan daftar produk aktif di marketplace dengan filter dan sorting
     public function marketplace(Request $request): View
     {
         $sortMap = [
@@ -38,6 +39,7 @@ class ProductController extends Controller
         return view('user.marketplace.index', compact('products'));
     }
 
+    // Menampilkan detail produk aktif atau milik penjual itu sendiri
     public function show(Product $product): View
     {
         abort_unless($product->status === 'active' || (int) $product->seller_id === (int) Auth::id(), 404);
@@ -46,6 +48,7 @@ class ProductController extends Controller
         return view('user.marketplace.show', compact('product'));
     }
 
+    // Menampilkan daftar produk jualan milik user yang sedang login
     public function index(Request $request): View
     {
         $allowedSorts = ['created_at', 'price', 'stock', 'name'];
@@ -63,11 +66,13 @@ class ProductController extends Controller
         return view('user.products.index', compact('products'));
     }
 
+    // Menampilkan form tambah produk baru
     public function create(): View
     {
         return view('user.products.create');
     }
 
+    // Menyimpan produk baru beserta gambar-gambarnya dengan status awal pending
     public function store(StoreProductRequest $request): RedirectResponse
     {
         $data = $request->validated();
@@ -99,6 +104,7 @@ class ProductController extends Controller
             ->with('success', 'Produk berhasil ditambahkan dan menunggu verifikasi Admin.');
     }
 
+    // Menampilkan form edit produk milik user
     public function edit(Product $product): View
     {
         $this->authorize('update', $product);
@@ -107,6 +113,7 @@ class ProductController extends Controller
         return view('user.products.edit', compact('product'));
     }
 
+    // Memperbarui data produk dan menambahkan gambar baru jika ada
     public function update(UpdateProductRequest $request, Product $product): RedirectResponse
     {
         $this->authorize('update', $product);
@@ -138,6 +145,7 @@ class ProductController extends Controller
         return redirect()->route('user.products.index')->with('success', 'Produk berhasil diperbarui.');
     }
 
+    // Menghapus produk milik user
     public function destroy(Product $product): RedirectResponse
     {
         $this->authorize('delete', $product);

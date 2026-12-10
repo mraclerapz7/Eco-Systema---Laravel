@@ -1,3 +1,4 @@
+{{-- Halaman dashboard petugas: statistik titik pengumpulan, antrean inspeksi, dan grafik kategori --}}
 @extends('layouts.staff')
 
 @section('title', 'Dashboard Petugas — Eco Systema')

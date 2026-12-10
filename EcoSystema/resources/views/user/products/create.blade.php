@@ -1,3 +1,4 @@
+{{-- Halaman formulir tambah produk jualan baru oleh user --}}
 @extends('layouts.user')
 
 @section('title', 'Jual Produk Baru — Eco Systema')

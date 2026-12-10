@@ -1,3 +1,4 @@
+{{-- Halaman pengaturan profil, avatar, dan kata sandi pengguna --}}
 @extends('layouts.user')
 
 @section('title', 'Profil Saya — Eco Systema')

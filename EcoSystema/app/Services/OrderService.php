@@ -16,6 +16,7 @@ class OrderService
         protected WalletService $walletService
     ) {}
 
+    // Membuat pesanan baru, mengunci stok, dan memproses pembayaran wallet pembeli ke penjual
     public function placeOrder(User $buyer, Product $product, array $data): Order
     {
         if ($product->seller_id === $buyer->id) {
@@ -44,7 +45,7 @@ class OrderService
             $paymentMethod = $data['payment_method'];
             $status = $paymentMethod === 'wallet' ? 'paid' : 'pending';
 
-            // Insert order — triggers T4 (check stock) & T5 (reduce stock) & T7 (sold_out if 0) run automatically
+            // Insert order memicu trigger T4 (cek stok), T5 (kurangi stok), dan T7 (sold_out jika stok 0)
             $order = Order::create([
                 'order_code' => 'ORD-' . now()->format('Ymd') . '-' . Str::upper(Str::random(4)),
                 'buyer_id' => $buyer->id,
@@ -56,6 +57,7 @@ class OrderService
                 'shipping_address' => $data['shipping_address'],
             ]);
 
+            // Jika bayar pakai Eco Wallet, potong saldo pembeli dan teruskan ke saldo penjual
             if ($paymentMethod === 'wallet') {
                 $buyerWallet = EcoWallet::where('user_id', $buyer->id)->lockForUpdate()->firstOrFail();
                 if ($buyerWallet->balance < $totalPrice) {
@@ -89,6 +91,7 @@ class OrderService
         });
     }
 
+    // Memperbarui status pesanan oleh admin dan melakukan refund dua arah jika dibatalkan
     public function updateStatusByAdmin(Order $order, string $newStatus, ?string $trackingNote = null): Order
     {
         return DB::transaction(function () use ($order, $newStatus, $trackingNote) {
@@ -100,6 +103,7 @@ class OrderService
                 ]);
             }
 
+            // Validasi alur perpindahan status pesanan yang diperbolehkan
             $allowed = match ($locked->status) {
                 'pending' => ['paid', 'cancelled'],
                 'paid' => ['shipped', 'cancelled'],
@@ -115,12 +119,13 @@ class OrderService
 
             $wasPaid = in_array($locked->status, ['paid', 'shipped'], true) && $locked->payment_method === 'wallet';
 
-            // Updating status to cancelled fires trigger T6 (restores product stock) & T7 (reactives sold_out)
+            // Mengubah status ke cancelled memicu trigger T6 (kembalikan stok) & T7 (aktifkan produk kembali)
             $locked->update([
                 'status' => $newStatus,
                 'tracking_note' => $trackingNote ?? $locked->tracking_note,
             ]);
 
+            // Jika pesanan sebelumnya dibayar via wallet dan dibatalkan, kembalikan dana pembeli & tarik dari penjual
             if ($newStatus === 'cancelled' && $wasPaid) {
                 $totalPrice = (float) $locked->total_price;
 

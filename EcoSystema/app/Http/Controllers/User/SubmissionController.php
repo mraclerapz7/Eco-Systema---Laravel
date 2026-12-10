@@ -20,6 +20,7 @@ class SubmissionController extends Controller
 {
     public function __construct(protected SubmissionService $service) {}
 
+    // Menampilkan riwayat pengajuan setor sampah milik user dengan filter dan sorting
     public function index(Request $request): View
     {
         $allowedSorts = ['created_at', 'estimated_weight', 'actual_weight', 'coins_earned'];
@@ -39,6 +40,7 @@ class SubmissionController extends Controller
         return view('user.submissions.index', compact('submissions', 'sort', 'dir'));
     }
 
+    // Menampilkan form pengajuan setor sampah baru
     public function create(Request $request): View
     {
         $points = WasteCollectionPoint::active()->get();
@@ -48,6 +50,7 @@ class SubmissionController extends Controller
         return view('user.submissions.create', compact('points', 'categories', 'selectedPointId'));
     }
 
+    // Menyimpan pengajuan setor sampah baru melalui SubmissionService
     public function store(StoreSubmissionRequest $request): RedirectResponse
     {
         $submission = $this->service->createSubmission(Auth::user(), $request->validated());
@@ -57,6 +60,7 @@ class SubmissionController extends Controller
             ->with('success', 'Pengajuan setor sampah berhasil dibuat dengan kode #' . $submission->code . '.');
     }
 
+    // Menampilkan detail setoran sampah milik user
     public function show(WasteSubmission $submission): View
     {
         $this->authorize('view', $submission);
@@ -65,6 +69,7 @@ class SubmissionController extends Controller
         return view('user.submissions.show', compact('submission'));
     }
 
+    // Membatalkan pengajuan setoran oleh user
     public function cancel(WasteSubmission $submission): RedirectResponse
     {
         $this->authorize('cancel', $submission);
@@ -73,6 +78,7 @@ class SubmissionController extends Controller
         return back()->with('success', 'Setoran #' . $submission->code . ' berhasil dibatalkan.');
     }
 
+    // Mengunduh riwayat setoran user dalam format Excel
     public function export(Request $request)
     {
         $filters = [
@@ -89,6 +95,7 @@ class SubmissionController extends Controller
         );
     }
 
+    // Mengunduh bukti setoran PDF untuk setoran yang sudah disetujui
     public function receipt(WasteSubmission $submission)
     {
         $this->authorize('view', $submission);

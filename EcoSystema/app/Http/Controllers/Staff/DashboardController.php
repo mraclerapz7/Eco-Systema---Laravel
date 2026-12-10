@@ -9,6 +9,7 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
+    // Menampilkan ringkasan setoran di titik tugas staff dan grafik per kategori
     public function index(): View
     {
         $staff = Auth::user()->load('collectionPoint');
@@ -35,7 +36,7 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        // Chart kg per category
+        // Data grafik total berat sampah (kg) per kategori
         $byCategory = WasteSubmission::with('category')
             ->selectRaw('waste_category_id, COALESCE(SUM(actual_weight), 0) as total_kg')
             ->when($pointId, fn ($q) => $q->where('collection_point_id', $pointId), fn ($q) => $q->whereRaw('1 = 0'))

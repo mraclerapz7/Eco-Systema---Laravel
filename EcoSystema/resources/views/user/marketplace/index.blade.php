@@ -1,3 +1,4 @@
+{{-- Halaman katalog Eco Marketplace untuk pengguna --}}
 @extends('layouts.user')
 
 @section('title', 'Eco Marketplace — Eco Systema')

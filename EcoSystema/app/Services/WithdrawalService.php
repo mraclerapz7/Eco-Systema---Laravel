@@ -15,6 +15,7 @@ class WithdrawalService
         protected WalletService $walletService
     ) {}
 
+    // Mengajukan withdraw dan langsung menahan saldo user lewat ledger agar tidak dipakai ganda
     public function requestWithdrawal(User $user, array $data): WithdrawalRequest
     {
         $minWithdraw = $this->settings->getMinWithdraw();
@@ -44,7 +45,7 @@ class WithdrawalService
                 'status' => 'pending',
             ]);
 
-            // Golden rule: deduct balance via ledger insert (trigger T2 + T3 enforce non-negative)
+            // Potong saldo lewat ledger (trigger T2 & T3 memastikan saldo tidak minus)
             $this->walletService->creditLedger(
                 userId: $user->id,
                 type: 'withdraw',
@@ -59,6 +60,7 @@ class WithdrawalService
         });
     }
 
+    // Memproses status withdraw oleh admin (pending -> approved/rejected, approved -> paid)
     public function processByAdmin(WithdrawalRequest $withdrawal, User $admin, string $targetStatus, ?string $notes = null): WithdrawalRequest
     {
         return DB::transaction(function () use ($withdrawal, $admin, $targetStatus, $notes) {
@@ -82,6 +84,7 @@ class WithdrawalService
                 ]);
             }
 
+            // Kembalikan saldo ke wallet user lewat ledger refund jika pengajuan ditolak
             if ($targetStatus === 'rejected') {
                 $this->walletService->creditLedger(
                     userId: $locked->user_id,

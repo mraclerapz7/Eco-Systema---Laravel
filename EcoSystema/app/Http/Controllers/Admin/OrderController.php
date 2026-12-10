@@ -17,6 +17,7 @@ class OrderController extends Controller
 {
     public function __construct(protected OrderService $service) {}
 
+    // Menampilkan daftar pesanan marketplace dengan filter status dan kode pesanan
     public function index(Request $request): View
     {
         $allowedSorts = ['created_at', 'total_price', 'status'];
@@ -33,6 +34,7 @@ class OrderController extends Controller
         return view('admin.orders.index', compact('orders'));
     }
 
+    // Memperbarui status pesanan dan catatan pengiriman
     public function updateStatus(UpdateOrderStatusRequest $request, Order $order): RedirectResponse
     {
         $data = $request->validated();
@@ -41,6 +43,7 @@ class OrderController extends Controller
         return back()->with('success', 'Status pesanan #' . $order->order_code . ' berhasil diperbarui.');
     }
 
+    // Mengunduh laporan transaksi pesanan dalam format Excel
     public function export(Request $request)
     {
         return Excel::download(
@@ -49,6 +52,7 @@ class OrderController extends Controller
         );
     }
 
+    // Mengunduh laporan transaksi pesanan dalam format PDF
     public function pdf(Request $request)
     {
         $orders = Order::with(['buyer', 'product'])

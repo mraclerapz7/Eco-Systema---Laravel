@@ -11,6 +11,7 @@ use Illuminate\View\View;
 
 class WasteMapController extends Controller
 {
+    // Menampilkan peta titik pengumpulan dan laporan sampah publik dengan filter
     public function index(Request $request): View
     {
         $search = $request->string('search')->toString();

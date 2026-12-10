@@ -1,3 +1,4 @@
+{{-- Halaman publik peta lokasi bank sampah dan titik laporan sampah --}}
 @extends('layouts.guest')
 
 @section('title', 'Waste Map — Eco Systema')

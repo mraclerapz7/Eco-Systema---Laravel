@@ -7,6 +7,7 @@ use App\Models\WasteReport;
 
 class WasteReportPolicy
 {
+    // Admin lihat semua; staff hanya laporan yang ditugaskan kepadanya; user hanya miliknya
     public function view(User $user, WasteReport $report): bool
     {
         if ($user->role === 'admin') {

@@ -1,3 +1,4 @@
+{{-- Halaman Eco Map user untuk mencari bank sampah terdekat dan melihat laporan sampah --}}
 @extends('layouts.user')
 
 @section('title', 'Eco Map — Eco Systema')

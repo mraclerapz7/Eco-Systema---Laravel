@@ -1,3 +1,4 @@
+{{-- Halaman dashboard Admin: ringkasan statistik, antrean verifikasi, top lokasi, dan 3 grafik --}}
 @extends('layouts.admin')
 
 @section('title', 'Admin Dashboard — Eco Systema')

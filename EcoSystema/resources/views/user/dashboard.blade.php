@@ -1,3 +1,4 @@
+{{-- Halaman dashboard user: ringkasan dompet, grafik kontribusi, setoran terbaru, dan rekomendasi produk --}}
 @extends('layouts.user')
 
 @section('title', 'Dashboard Pengguna — Eco Systema')

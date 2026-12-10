@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers\Staff;
 
+use App\Exports\SubmissionsExport;
 use App\Http\Controllers\Controller;
 use App\Models\WasteSubmission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
 
 class InspectionHistoryController extends Controller
 {
+    // Menampilkan riwayat inspeksi yang dilakukan staff beserta metrik tingkat persetujuan
     public function index(Request $request): View
     {
         $staff = Auth::user();
@@ -33,5 +36,20 @@ class InspectionHistoryController extends Controller
             ->withQueryString();
 
         return view('staff.history', compact('inspections', 'totalCount', 'totalKg', 'approvalRate'));
+    }
+
+    // Mengunduh riwayat pemeriksaan milik staff yang sedang login dalam format Excel
+    public function export(Request $request)
+    {
+        $filters = [
+            'inspected_by' => Auth::id(),
+            'status' => $request->input('status'),
+            'search' => $request->input('search'),
+        ];
+
+        return Excel::download(
+            new SubmissionsExport($filters),
+            'ecosystema-riwayat-staff-' . now()->format('Ymd') . '.xlsx'
+        );
     }
 }

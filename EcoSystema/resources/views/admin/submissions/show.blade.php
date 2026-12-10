@@ -1,3 +1,4 @@
+{{-- Halaman detail verifikasi setoran (tinjau hasil timbangan Staff dan approve/reject) --}}
 @extends('layouts.admin')
 
 @section('title', 'Detail Verifikasi #' . $submission->code . ' — Admin')

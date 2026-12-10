@@ -1,3 +1,4 @@
+{{-- Template PDF rekap laporan setoran sampah dan total berat per kategori --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>

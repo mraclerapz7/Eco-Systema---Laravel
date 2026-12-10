@@ -1,3 +1,4 @@
+{{-- Halaman detail produk marketplace beserta tombol beli/checkout --}}
 @extends('layouts.user')
 
 @section('title', $product->name . ' — Eco Marketplace')

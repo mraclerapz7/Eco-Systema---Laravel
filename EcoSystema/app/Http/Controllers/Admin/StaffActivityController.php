@@ -10,6 +10,7 @@ use Illuminate\View\View;
 
 class StaffActivityController extends Controller
 {
+    // Menampilkan statistik kinerja dan riwayat inspeksi oleh staff
     public function index(Request $request): View
     {
         $inspectedToday = WasteSubmission::whereDate('inspected_at', today())->count();

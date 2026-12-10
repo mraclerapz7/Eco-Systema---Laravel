@@ -1,3 +1,4 @@
+{{-- Layout utama halaman publik (navbar pill mengambang dan footer) --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>

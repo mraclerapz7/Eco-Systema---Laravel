@@ -1,3 +1,4 @@
+{{-- Halaman formulir laporan penumpukan sampah dengan pemilih koordinat peta --}}
 @extends('layouts.user')
 
 @section('title', 'Lapor Penumpukan Sampah — Eco Systema')

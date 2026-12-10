@@ -4,6 +4,7 @@ import DataTable from 'datatables.net-bs5';
 window.bootstrap = bootstrap;
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Inisialisasi tabel interaktif DataTables pada elemen .js-datatable
     document.querySelectorAll('.js-datatable').forEach((table) => {
         new DataTable(table, {
             language: {
@@ -19,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3D Tilt, Specular Glare & 180deg Flip Controller
+    // Efek 3D tilt, kilau spekular, dan flip kartu 180 derajat pada produk marketplace
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!prefersReduced) {
@@ -49,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Handler tombol balik kartu produk (.js-flip-card)
     document.addEventListener('click', (e) => {
         const btn = e.target.closest('.js-flip-card');
         if (!btn) return;

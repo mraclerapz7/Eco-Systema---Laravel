@@ -14,6 +14,7 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
+    // Menampilkan ringkasan statistik, antrean verifikasi, dan grafik dashboard admin
     public function index(): View
     {
         $stats = [
@@ -42,7 +43,7 @@ class DashboardController extends Controller
             'actual_weight'
         )->orderByDesc('total_kg')->take(5)->get();
 
-        // Monthly kg chart (last 6 months)
+        // Grafik total berat sampah per bulan (6 bulan terakhir)
         $monthlyLabels = [];
         $monthlyKg = [];
         for ($i = 5; $i >= 0; $i--) {
@@ -54,7 +55,7 @@ class DashboardController extends Controller
                 ->sum('actual_weight');
         }
 
-        // Category doughnut
+        // Grafik distribusi berat per kategori sampah
         $byCategory = WasteSubmission::with('category')
             ->selectRaw('waste_category_id, COALESCE(SUM(actual_weight), 0) as total_kg')
             ->approved()
@@ -63,14 +64,14 @@ class DashboardController extends Controller
         $catLabels = $byCategory->map(fn ($r) => $r->category?->name ?? '-')->values();
         $catData = $byCategory->map(fn ($r) => (float) $r->total_kg)->values();
 
-        // Weekly activity (last 7 days submissions count)
+        // Grafik aktivitas jumlah setoran 7 hari terakhir
         $weeklyLabels = [];
         $weeklyCounts = [];
         for ($i = 6; $i >= 0; $i--) {
             $day = now()->subDays($i);
             $weeklyLabels[] = $day->translatedFormat('D');
             $weeklyCounts[] = WasteSubmission::whereDate('created_at', $day->toDateString())->count();
-        }
+        }   
 
         return view('admin.dashboard', compact(
             'stats',

@@ -1,3 +1,4 @@
+{{-- Halaman publik detail produk marketplace --}}
 @extends('layouts.guest')
 
 @section('title', $product->name . ' — Eco Marketplace')

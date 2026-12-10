@@ -1,3 +1,4 @@
+{{-- Halaman manajemen akun pengguna (anggota) beserta saldo wallet dan export Excel --}}
 @extends('layouts.admin')
 
 @section('title', 'Manajemen Pengguna — Admin Eco Systema')
@@ -10,9 +11,14 @@
     highlight="Pengguna"
     subtitle="Kelola anggota Eco Systema, saldo Eco Wallet, serta status aktivasi akun.">
     <x-slot:actions>
-        <a href="{{ route('admin.users.export', request()->query()) }}" class="btn btn-sm btn-outline-success rounded-pill px-3">
-            <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-coral rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#importUsersModal">
+                <i class="bi bi-file-earmark-arrow-up me-1"></i> Import Excel
+            </button>
+            <a href="{{ route('admin.users.export', request()->query()) }}" class="btn btn-sm btn-outline-success rounded-pill px-3">
+                <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
+            </a>
+        </div>
     </x-slot:actions>
 </x-page-header>
 
@@ -86,5 +92,41 @@
             {{ $users->links() }}
         </div>
     @endif
+</div>
+
+<div class="modal fade" id="importUsersModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Import Pengguna dari Excel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ route('admin.users.import') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-body">
+                    <div class="alert alert-light border rounded-3 small mb-3">
+                        <div class="fw-semibold mb-1">Format kolom header yang didukung:</div>
+                        <code>nama</code>, <code>email</code>, <code>telepon</code> (opsional), <code>password</code> (opsional, default: <code>password</code>), <code>status</code> (<code>active</code> / <code>suspended</code>).
+                        <div class="mt-2">
+                            <a href="{{ route('admin.users.template') }}" class="text-success fw-semibold text-decoration-none">
+                                <i class="bi bi-download me-1"></i> Unduh Template Excel
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold">Pilih File Excel / CSV</label>
+                        <input type="file" name="file" class="form-control" accept=".xlsx,.xls,.csv" required>
+                        <div class="form-text">Maksimal 5 MB (.xlsx, .xls, .csv). Akun otomatis dibuat dengan role user dan Eco Wallet.</div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-sm btn-coral rounded-pill px-3">
+                        <i class="bi bi-upload me-1"></i> Import Pengguna
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
 @endsection

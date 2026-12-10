@@ -14,6 +14,7 @@ use Illuminate\View\View;
 
 class StaffController extends Controller
 {
+    // Menampilkan daftar akun staff beserta lokasi tugasnya
     public function index(Request $request): View
     {
         $staffMembers = User::with('collectionPoint')
@@ -33,6 +34,7 @@ class StaffController extends Controller
         return view('admin.staff.index', compact('staffMembers', 'collectionPoints'));
     }
 
+    // Menambahkan akun staff baru dengan status aktif
     public function store(StoreStaffRequest $request): RedirectResponse
     {
         $data = $request->validated();
@@ -50,6 +52,7 @@ class StaffController extends Controller
         return back()->with('success', 'Akun Staff berhasil ditambahkan.');
     }
 
+    // Memperbarui data dan penempatan titik pengumpulan staff
     public function update(UpdateStaffRequest $request, User $staff): RedirectResponse
     {
         abort_unless($staff->role === 'staff', 403);

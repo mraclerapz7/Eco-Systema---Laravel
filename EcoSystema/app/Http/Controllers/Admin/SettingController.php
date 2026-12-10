@@ -15,6 +15,7 @@ class SettingController extends Controller
 {
     public function __construct(protected SettingService $settings) {}
 
+    // Menampilkan halaman pengaturan sistem dan profil admin
     public function edit(): View
     {
         $coinRate = $this->settings->getCoinRate();
@@ -24,6 +25,7 @@ class SettingController extends Controller
         return view('admin.settings', compact('coinRate', 'minWithdraw', 'admin'));
     }
 
+    // Menyimpan pengaturan kurs Eco Coin dan minimal penarikan
     public function update(UpdateSettingRequest $request): RedirectResponse
     {
         $this->settings->updateMany($request->validated(), Auth::id());
@@ -31,6 +33,7 @@ class SettingController extends Controller
         return back()->with('success', 'Pengaturan kurs koin & minimal withdraw berhasil disimpan.');
     }
 
+    // Memperbarui data profil, avatar, dan kata sandi admin
     public function updateProfile(UpdateProfileRequest $request): RedirectResponse
     {
         $admin = Auth::user();

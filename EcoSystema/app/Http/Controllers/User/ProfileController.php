@@ -11,6 +11,7 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+    // Menampilkan halaman edit profil pengguna
     public function edit(): View
     {
         $user = Auth::user();
@@ -18,6 +19,7 @@ class ProfileController extends Controller
         return view('user.profile', compact('user'));
     }
 
+    // Memperbarui profil, foto avatar, dan kata sandi pengguna
     public function update(UpdateProfileRequest $request): RedirectResponse
     {
         $user = Auth::user();

@@ -14,11 +14,13 @@ class RegisterController extends Controller
 
     protected $redirectTo = '/user/dashboard';
 
+    // Membatasi halaman registrasi hanya untuk tamu
     public function __construct()
     {
         $this->middleware('guest');
     }
 
+    // Memvalidasi input pendaftaran pengguna baru
     protected function validator(array $data)
     {
         return Validator::make($data, [
@@ -32,6 +34,7 @@ class RegisterController extends Controller
         ]);
     }
 
+    // Membuat akun pengguna baru dengan role default user dan status aktif
     protected function create(array $data): User
     {
         return User::create([

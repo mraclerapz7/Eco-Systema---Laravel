@@ -1,3 +1,4 @@
+{{-- Halaman daftar laporan penumpukan sampah warga beserta penugasan staff --}}
 @extends('layouts.admin')
 
 @section('title', 'Laporan Sampah — Admin Eco Systema')

@@ -17,6 +17,7 @@ class SubmissionController extends Controller
 {
     public function __construct(protected SubmissionService $service) {}
 
+    // Menampilkan daftar setoran di titik pengumpulan milik staff yang sedang login
     public function index(Request $request): View
     {
         $staff = Auth::user()->load('collectionPoint');
@@ -41,6 +42,7 @@ class SubmissionController extends Controller
         return view('staff.submissions.index', compact('staff', 'submissions'));
     }
 
+    // Menampilkan detail setoran untuk proses penerimaan atau inspeksi staff
     public function show(WasteSubmission $submission): View
     {
         $this->authorize('view', $submission);
@@ -50,6 +52,7 @@ class SubmissionController extends Controller
         return view('staff.submissions.show', compact('submission', 'categories'));
     }
 
+    // Menandai setoran telah diterima secara fisik di titik pengumpulan
     public function receive(WasteSubmission $submission): RedirectResponse
     {
         $this->authorize('receive', $submission);
@@ -58,6 +61,7 @@ class SubmissionController extends Controller
         return back()->with('success', 'Setoran #' . $submission->code . ' ditandai diterima di titik pengumpulan.');
     }
 
+    // Menyimpan hasil penimbangan/inspeksi beserta foto bukti untuk diteruskan ke admin
     public function inspect(InspectSubmissionRequest $request, WasteSubmission $submission): RedirectResponse
     {
         $this->authorize('inspect', $submission);
@@ -71,6 +75,7 @@ class SubmissionController extends Controller
         return back()->with('success', 'Hasil pemeriksaan #' . $submission->code . ' tersimpan. Menunggu persetujuan Admin.');
     }
 
+    // Menolak setoran yang tidak memenuhi syarat saat pemeriksaan
     public function reject(RejectSubmissionRequest $request, WasteSubmission $submission): RedirectResponse
     {
         $this->authorize('rejectByStaff', $submission);

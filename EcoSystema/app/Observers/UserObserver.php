@@ -7,6 +7,7 @@ use App\Models\User;
 
 class UserObserver
 {
+    // Otomatis membuatkan dompet EcoWallet bersaldo 0 saat akun role user dibuat
     public function created(User $user): void
     {
         if ($user->role === 'user') {

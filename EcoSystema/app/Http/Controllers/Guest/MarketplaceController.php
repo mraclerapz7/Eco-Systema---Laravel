@@ -9,6 +9,7 @@ use Illuminate\View\View;
 
 class MarketplaceController extends Controller
 {
+    // Menampilkan katalog produk aktif untuk pengunjung dengan filter dan sorting
     public function index(Request $request): View
     {
         $sortMap = [
@@ -33,6 +34,7 @@ class MarketplaceController extends Controller
         return view('guest.marketplace', compact('products'));
     }
 
+    // Menampilkan detail produk aktif untuk pengunjung
     public function show(Product $product): View
     {
         abort_unless($product->status === 'active', 404);

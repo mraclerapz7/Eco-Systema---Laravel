@@ -1,3 +1,4 @@
+{{-- Halaman detail progres setoran sampah, opsi batal, dan unduh bukti PDF --}}
 @extends('layouts.user')
 
 @section('title', 'Detail Setoran #' . $submission->code . ' — Eco Systema')

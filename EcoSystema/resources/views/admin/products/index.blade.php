@@ -1,3 +1,4 @@
+{{-- Halaman moderasi produk jualan user sebelum tayang di marketplace --}}
 @extends('layouts.admin')
 
 @section('title', 'Moderasi Produk — Admin Eco Systema')
@@ -8,7 +9,13 @@
     eyebrow="Eco Marketplace"
     title="Moderasi"
     highlight="Produk"
-    subtitle="Tinjau dan setujui produk preloved dari pengguna sebelum tampil di katalog publik." />
+    subtitle="Tinjau dan setujui produk preloved dari pengguna sebelum tampil di katalog publik.">
+    <x-slot:actions>
+        <a href="{{ route('admin.products.export', request()->query()) }}" class="btn btn-sm btn-outline-success rounded-pill px-3">
+            <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
+        </a>
+    </x-slot:actions>
+</x-page-header>
 
 <div class="card border-0 shadow-sm rounded-4 mb-3">
     <div class="card-body p-3 d-flex flex-wrap justify-content-between align-items-center gap-2">

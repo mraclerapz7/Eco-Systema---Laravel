@@ -13,6 +13,7 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
+    // Menampilkan ringkasan saldo dompet, setoran terbaru, rekomendasi produk, dan grafik kontribusi
     public function index(SettingService $settings): View
     {
         $user = Auth::user();
@@ -33,7 +34,7 @@ class DashboardController extends Controller
             ->take(4)
             ->get();
 
-        // Monthly contribution chart (last 6 months)
+        // Data grafik kontribusi berat sampah 6 bulan terakhir
         $monthlyLabels = [];
         $monthlyData = [];
         for ($i = 5; $i >= 0; $i--) {

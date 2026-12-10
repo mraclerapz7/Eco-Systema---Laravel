@@ -21,6 +21,7 @@ class WalletController extends Controller
         protected SettingService $settings
     ) {}
 
+    // Menampilkan saldo Eco Coins, saldo IDR, kurs konversi, dan riwayat mutasi dompet
     public function index(Request $request): View
     {
         $user = Auth::user();
@@ -43,6 +44,7 @@ class WalletController extends Controller
         return view('user.wallet', compact('wallet', 'transactions', 'coinRate', 'minWithdraw'));
     }
 
+    // Mengonversi Eco Coins menjadi saldo IDR melalui WalletService
     public function convert(ConvertCoinsRequest $request): RedirectResponse
     {
         $this->walletService->convertCoins(Auth::user(), (float) $request->validated('coins'));
@@ -50,6 +52,7 @@ class WalletController extends Controller
         return back()->with('success', 'Eco Coins berhasil dikonversi ke Saldo IDR!');
     }
 
+    // Mengunduh riwayat transaksi dompet dalam format Excel
     public function export(Request $request)
     {
         $wallet = EcoWallet::where('user_id', Auth::id())->firstOrFail();

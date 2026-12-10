@@ -1,3 +1,4 @@
+{{-- Halaman detail laporan sampah dan form verifikasi/penugasan petugas --}}
 @extends('layouts.admin')
 
 @section('title', 'Detail Laporan Sampah — Admin')

@@ -1,3 +1,4 @@
+{{-- Komponen header halaman standar (eyebrow, judul, subjudul, dan slot tombol aksi) --}}
 @props([
     'eyebrow' => null,
     'title' => '',

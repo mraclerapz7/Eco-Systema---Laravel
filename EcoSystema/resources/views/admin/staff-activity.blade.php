@@ -1,3 +1,4 @@
+{{-- Halaman monitoring aktivitas inspeksi dan kecepatan kerja petugas (Staff) --}}
 @extends('layouts.admin')
 
 @section('title', 'Aktivitas Staff — Admin Eco Systema')

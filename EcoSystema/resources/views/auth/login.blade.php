@@ -1,3 +1,4 @@
+{{-- Halaman form login akun Eco Systema --}}
 @extends('layouts.guest')
 
 @section('title', 'Masuk — Eco Systema')

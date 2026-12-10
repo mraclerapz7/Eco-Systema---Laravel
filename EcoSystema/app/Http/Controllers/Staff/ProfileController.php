@@ -11,6 +11,7 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+    // Menampilkan halaman edit profil petugas beserta info titik tugas
     public function edit(): View
     {
         $staff = Auth::user()->load('collectionPoint');
@@ -18,6 +19,7 @@ class ProfileController extends Controller
         return view('staff.profile', compact('staff'));
     }
 
+    // Memperbarui data profil, avatar, dan kata sandi petugas
     public function update(UpdateProfileRequest $request): RedirectResponse
     {
         $staff = Auth::user();

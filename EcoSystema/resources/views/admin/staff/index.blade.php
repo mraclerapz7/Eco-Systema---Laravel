@@ -1,3 +1,4 @@
+{{-- Halaman manajemen akun petugas (Staff) dan penempatan lokasi tugasnya --}}
 @extends('layouts.admin')
 
 @section('title', 'Manajemen Staff — Admin Eco Systema')

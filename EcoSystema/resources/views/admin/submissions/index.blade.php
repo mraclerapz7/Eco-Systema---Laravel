@@ -1,3 +1,4 @@
+{{-- Halaman daftar verifikasi setoran sampah beserta filter, export Excel, dan PDF --}}
 @extends('layouts.admin')
 
 @section('title', 'Verifikasi Setoran — Admin Eco Systema')

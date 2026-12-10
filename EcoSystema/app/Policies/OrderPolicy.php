@@ -7,6 +7,7 @@ use App\Models\User;
 
 class OrderPolicy
 {
+    // Admin dapat melihat semua pesanan; user hanya pesanan miliknya sebagai pembeli
     public function view(User $user, Order $order): bool
     {
         if ($user->role === 'admin') {

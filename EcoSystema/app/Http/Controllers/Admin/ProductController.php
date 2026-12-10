@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\ProductsExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ModerateProductRequest;
 use App\Models\Product;
@@ -9,9 +10,11 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ProductController extends Controller
 {
+    // Menampilkan daftar produk marketplace untuk dimoderasi admin
     public function index(Request $request): View
     {
         $allowedSorts = ['created_at', 'price', 'stock', 'name'];
@@ -29,6 +32,7 @@ class ProductController extends Controller
         return view('admin.products.index', compact('products'));
     }
 
+    // Menyetujui atau menolak produk (otomatis sold_out jika stok habis)
     public function moderate(ModerateProductRequest $request, Product $product): RedirectResponse
     {
         $data = $request->validated();
@@ -40,5 +44,14 @@ class ProductController extends Controller
         ]);
 
         return back()->with('success', 'Moderasi produk "' . $product->name . '" berhasil disimpan.');
+    }
+
+    // Mengunduh daftar produk marketplace dalam format Excel
+    public function export(Request $request)
+    {
+        return Excel::download(
+            new ProductsExport($request->only(['status', 'category', 'search'])),
+            'ecosystema-produk-' . now()->format('Ymd') . '.xlsx'
+        );
     }
 }

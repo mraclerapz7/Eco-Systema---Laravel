@@ -1,3 +1,4 @@
+{{-- Halaman detail pemeriksaan setoran (terima fisik, input timbangan aktual, atau tolak) --}}
 @extends('layouts.staff')
 
 @section('title', 'Pemeriksaan Setoran #' . $submission->code . ' — Staff')

@@ -1,3 +1,4 @@
+{{-- Template PDF rekap laporan penarikan saldo (withdraw) --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>

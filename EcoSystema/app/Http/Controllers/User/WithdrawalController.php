@@ -20,6 +20,7 @@ class WithdrawalController extends Controller
         protected SettingService $settings
     ) {}
 
+    // Menampilkan riwayat pengajuan penarikan saldo dan info minimal withdraw
     public function index(Request $request): View
     {
         $wallet = EcoWallet::firstOrCreate(['user_id' => Auth::id()], ['eco_coins' => 0, 'balance' => 0]);
@@ -40,6 +41,7 @@ class WithdrawalController extends Controller
         return view('user.withdrawals.index', compact('wallet', 'withdrawals', 'minWithdraw'));
     }
 
+    // Menampilkan form pengajuan penarikan saldo baru
     public function create(): View
     {
         $wallet = EcoWallet::firstOrCreate(['user_id' => Auth::id()], ['eco_coins' => 0, 'balance' => 0]);
@@ -48,6 +50,7 @@ class WithdrawalController extends Controller
         return view('user.withdrawals.create', compact('wallet', 'minWithdraw'));
     }
 
+    // Mengajukan penarikan saldo dan menahan nominalnya melalui WithdrawalService
     public function store(StoreWithdrawalRequest $request): RedirectResponse
     {
         $this->service->requestWithdrawal(Auth::user(), $request->validated());

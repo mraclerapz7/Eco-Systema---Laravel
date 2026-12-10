@@ -1,3 +1,4 @@
+{{-- Halaman daftar antrean setoran masuk di titik pengumpulan petugas --}}
 @extends('layouts.staff')
 
 @section('title', 'Pengajuan Sampah — Portal Staff')

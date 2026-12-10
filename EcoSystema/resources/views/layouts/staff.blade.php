@@ -1,3 +1,4 @@
+{{-- Layout utama portal Staff (navbar 4 menu dan badge lokasi titik tugas) --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>

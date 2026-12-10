@@ -1,3 +1,4 @@
+{{-- Halaman pengaturan profil dan kata sandi petugas --}}
 @extends('layouts.staff')
 
 @section('title', 'Profil Petugas — Eco Systema')

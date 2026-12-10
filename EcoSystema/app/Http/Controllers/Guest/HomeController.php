@@ -12,6 +12,7 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
+    // Menampilkan halaman beranda publik dengan kategori, produk terbaru, dan statistik dampak
     public function index(): View
     {
         $categories = WasteCategory::active()->take(7)->get();

@@ -1,3 +1,4 @@
+{{-- Konten menu navigasi sidebar Admin (dipakai ulang di desktop dan mobile offcanvas) --}}
 <!-- Brand Header -->
 <div class="px-3 border-bottom border-white border-opacity-10 d-flex align-items-center gap-2" style="padding-top:0.7rem; padding-bottom:0.7rem;">
     <div class="rounded-3 text-white fw-bold d-flex align-items-center justify-content-center shadow-sm" style="width:28px;height:28px;font-size:0.8rem;background:linear-gradient(135deg,#10B981,#0EA5E9);">

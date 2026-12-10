@@ -1,3 +1,4 @@
+{{-- Halaman riwayat pesanan pembelian produk oleh user --}}
 @extends('layouts.user')
 
 @section('title', 'Pesanan Saya — Eco Systema')

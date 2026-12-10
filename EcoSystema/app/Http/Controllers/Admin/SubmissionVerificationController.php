@@ -22,6 +22,7 @@ class SubmissionVerificationController extends Controller
 {
     public function __construct(protected SubmissionService $service) {}
 
+    // Menampilkan daftar setoran sampah dengan filter lengkap dan sorting
     public function index(Request $request): View
     {
         $allowedSorts = ['created_at', 'actual_weight', 'coins_earned', 'status'];
@@ -50,6 +51,7 @@ class SubmissionVerificationController extends Controller
         return view('admin.submissions.index', compact('submissions', 'points', 'categories', 'inspectedCount'));
     }
 
+    // Menampilkan detail setoran beserta informasi pemeriksa dan penyetuju
     public function show(WasteSubmission $submission): View
     {
         $submission->load(['user', 'category', 'collectionPoint', 'inspector', 'approver']);
@@ -57,6 +59,7 @@ class SubmissionVerificationController extends Controller
         return view('admin.submissions.show', compact('submission'));
     }
 
+    // Menyetujui setoran hasil inspeksi staff dan mengirim Eco Coins ke user
     public function approve(ApproveSubmissionRequest $request, WasteSubmission $submission): RedirectResponse
     {
         Gate::authorize('approve-submission');
@@ -66,6 +69,7 @@ class SubmissionVerificationController extends Controller
             ->with('success', 'Setoran #' . $submission->code . ' disetujui dan Eco Coins telah masuk ke dompet pengguna.');
     }
 
+    // Menolak setoran pada tahap verifikasi admin
     public function reject(RejectAdminSubmissionRequest $request, WasteSubmission $submission): RedirectResponse
     {
         Gate::authorize('approve-submission');
@@ -75,6 +79,7 @@ class SubmissionVerificationController extends Controller
             ->with('success', 'Setoran #' . $submission->code . ' telah ditolak.');
     }
 
+    // Mengunduh data setoran dalam format Excel
     public function export(Request $request)
     {
         return Excel::download(
@@ -83,6 +88,7 @@ class SubmissionVerificationController extends Controller
         );
     }
 
+    // Mengunduh laporan rekap setoran dan berat per kategori dalam format PDF
     public function pdf(Request $request)
     {
         $submissions = WasteSubmission::with(['user', 'category', 'collectionPoint'])

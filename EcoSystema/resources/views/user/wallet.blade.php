@@ -1,3 +1,4 @@
+{{-- Halaman Eco Wallet: saldo koin, konversi Eco Coins ke Rupiah, dan mutasi ledger --}}
 @extends('layouts.user')
 
 @section('title', 'Eco Wallet — Eco Systema')

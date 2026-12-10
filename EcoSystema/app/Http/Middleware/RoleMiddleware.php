@@ -8,6 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
+    // Memastikan user sudah login, akun masih aktif, dan memiliki role yang diizinkan
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();
@@ -16,6 +17,7 @@ class RoleMiddleware
             return redirect()->route('login');
         }
 
+        // Paksa logout dan reset sesi jika akun sedang ditangguhkan/non-aktif
         if ($user->status !== 'active') {
             auth()->logout();
             $request->session()->invalidate();

@@ -1,3 +1,4 @@
+{{-- Halaman formulir pendaftaran akun pengguna baru --}}
 @extends('layouts.guest')
 
 @section('title', 'Daftar Akun — Eco Systema')

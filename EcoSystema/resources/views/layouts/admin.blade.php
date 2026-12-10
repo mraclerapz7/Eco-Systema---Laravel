@@ -1,3 +1,4 @@
+{{-- Layout utama portal Admin (sidebar hijau tua, offcanvas mobile, dan topbar) --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>

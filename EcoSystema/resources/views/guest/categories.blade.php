@@ -1,3 +1,4 @@
+{{-- Halaman publik daftar kategori sampah dan tarif Eco Coins per kg --}}
 @extends('layouts.guest')
 
 @section('title', 'Kategori Sampah — Eco Systema')

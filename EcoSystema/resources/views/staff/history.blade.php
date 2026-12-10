@@ -1,3 +1,4 @@
+{{-- Halaman riwayat pemeriksaan setoran sampah oleh petugas beserta tingkat persetujuan --}}
 @extends('layouts.staff')
 
 @section('title', 'Riwayat Pemeriksaan — Portal Staff')
@@ -7,7 +8,13 @@
     eyebrow="Rekam Kerja Petugas"
     title="Riwayat"
     highlight="Pemeriksaan"
-    subtitle="Seluruh setoran sampah yang telah Anda periksa dan timbang." />
+    subtitle="Seluruh setoran sampah yang telah Anda periksa dan timbang.">
+    <x-slot:actions>
+        <a href="{{ route('staff.history.export', request()->query()) }}" class="btn btn-sm btn-outline-success rounded-pill px-3">
+            <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
+        </a>
+    </x-slot:actions>
+</x-page-header>
 
 <div class="row g-3 mb-3">
     <div class="col-md-4">

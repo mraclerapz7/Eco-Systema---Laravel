@@ -1,3 +1,4 @@
+{{-- Halaman formulir pengajuan penarikan saldo Eco Wallet --}}
 @extends('layouts.user')
 
 @section('title', 'Ajukan Withdraw — Eco Systema')

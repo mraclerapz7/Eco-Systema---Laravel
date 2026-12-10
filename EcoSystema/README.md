@@ -73,11 +73,3 @@ Pastikan database `ecosystema_test` tersedia pada MySQL sesuai `phpunit.xml`, la
 ```bash
 php artisan test
 ```
-
----
-
-## Dokumentasi Tambahan
-- [docs/PRD.md](docs/PRD.md) — Ringkasan spesifikasi & kepatuhan PRD v1.0
-- [docs/ORM_TO_SQL.md](docs/ORM_TO_SQL.md) — Pemetaan query Eloquent ORM ke Raw SQL MySQL & daftar trigger
-- [docs/USER_MANUAL.md](docs/USER_MANUAL.md) — Panduan penggunaan per role
-- [docs/engineering/CHANGELOG.md](docs/engineering/CHANGELOG.md) — Catatan revisi arsitektur & perbaikan audit

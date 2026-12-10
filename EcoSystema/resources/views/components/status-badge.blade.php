@@ -1,3 +1,4 @@
+{{-- Komponen badge warna status otomatis untuk setoran, laporan, withdraw, produk, dan order --}}
 @props(['status'])
 
 @php

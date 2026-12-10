@@ -17,6 +17,7 @@ class OrderController extends Controller
 {
     public function __construct(protected OrderService $service) {}
 
+    // Menampilkan daftar riwayat pesanan pembelian produk milik user
     public function index(Request $request): View
     {
         $allowedSorts = ['created_at', 'total_price', 'status'];
@@ -34,6 +35,7 @@ class OrderController extends Controller
         return view('user.orders.index', compact('orders'));
     }
 
+    // Menampilkan halaman checkout pembelian produk aktif
     public function create(Product $product): View
     {
         abort_unless($product->status === 'active' && $product->stock > 0, 404);
@@ -43,6 +45,7 @@ class OrderController extends Controller
         return view('user.orders.create', compact('product', 'wallet'));
     }
 
+    // Memproses pembuatan pesanan baru melalui OrderService
     public function store(StoreOrderRequest $request, Product $product): RedirectResponse
     {
         $order = $this->service->placeOrder(Auth::user(), $product, $request->validated());

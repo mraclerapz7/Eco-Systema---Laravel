@@ -1,3 +1,4 @@
+{{-- Halaman pengaturan sistem (kurs Eco Coins, minimal withdraw) dan profil Admin --}}
 @extends('layouts.admin')
 
 @section('title', 'Pengaturan Sistem — Admin Eco Systema')

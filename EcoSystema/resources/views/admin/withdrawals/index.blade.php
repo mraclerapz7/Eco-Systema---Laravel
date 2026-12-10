@@ -1,3 +1,4 @@
+{{-- Halaman manajemen persetujuan penarikan saldo (withdraw) dan export laporan --}}
 @extends('layouts.admin')
 
 @section('title', 'Manajemen Withdraw — Admin Eco Systema')

@@ -1,3 +1,4 @@
+{{-- Halaman detail profil pengguna, riwayat transaksi wallet, setoran, dan pesanan --}}
 @extends('layouts.admin')
 
 @section('title', 'Detail Pengguna — Admin Eco Systema')

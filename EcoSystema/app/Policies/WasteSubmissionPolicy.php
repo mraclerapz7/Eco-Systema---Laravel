@@ -7,6 +7,7 @@ use App\Models\WasteSubmission;
 
 class WasteSubmissionPolicy
 {
+    // Admin boleh melihat semua; staff hanya di titik tugasnya; user hanya miliknya sendiri
     public function view(User $user, WasteSubmission $submission): bool
     {
         if ($user->role === 'admin') {
@@ -21,6 +22,7 @@ class WasteSubmissionPolicy
         return (int) $submission->user_id === (int) $user->id;
     }
 
+    // User hanya dapat membatalkan setoran miliknya sendiri yang masih pending
     public function cancel(User $user, WasteSubmission $submission): bool
     {
         return $user->role === 'user'
@@ -28,6 +30,7 @@ class WasteSubmissionPolicy
             && $submission->status === 'pending';
     }
 
+    // Staff hanya boleh menerima/memeriksa setoran yang ditujukan ke titik pengumpulannya
     public function receive(User $user, WasteSubmission $submission): bool
     {
         return $user->role === 'staff'

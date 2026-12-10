@@ -1,3 +1,4 @@
+{{-- Halaman riwayat pengajuan penarikan saldo user --}}
 @extends('layouts.user')
 
 @section('title', 'Riwayat Withdraw — Eco Systema')

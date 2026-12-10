@@ -14,6 +14,7 @@ use Illuminate\View\View;
 
 class WasteReportController extends Controller
 {
+    // Menampilkan peta Eco Map berisi titik pengumpulan dan laporan sampah yang terlihat
     public function map(Request $request): View
     {
         $search = $request->string('search')->toString();
@@ -34,6 +35,7 @@ class WasteReportController extends Controller
         return view('user.eco-map', compact('points', 'reports', 'categories', 'search', 'categoryId'));
     }
 
+    // Menampilkan daftar laporan sampah yang dibuat oleh user
     public function index(Request $request): View
     {
         $allowedSorts = ['created_at', 'title', 'status'];
@@ -51,6 +53,7 @@ class WasteReportController extends Controller
         return view('user.reports.index', compact('reports'));
     }
 
+    // Menampilkan form buat laporan penumpukan sampah baru
     public function create(): View
     {
         $categories = WasteCategory::active()->get();
@@ -58,6 +61,7 @@ class WasteReportController extends Controller
         return view('user.reports.create', compact('categories'));
     }
 
+    // Menyimpan laporan penumpukan sampah beserta foto bukti dengan status awal pending
     public function store(StoreWasteReportRequest $request): RedirectResponse
     {
         $data = $request->validated();

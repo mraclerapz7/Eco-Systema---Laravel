@@ -4,6 +4,7 @@ Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
 Chart.defaults.font.size = 11;
 Chart.defaults.color = '#64748B';
 
+// Helper Chart.js untuk grafik batang (bar chart)
 window.renderBarChart = function renderBarChart(canvasId, labels, data, label = 'Berat (kg)', color = '#10B981') {
     const ctx = document.getElementById(canvasId);
     if (!ctx) return;
@@ -31,6 +32,7 @@ window.renderBarChart = function renderBarChart(canvasId, labels, data, label = 
     });
 };
 
+// Helper Chart.js untuk grafik garis (line chart)
 window.renderLineChart = function renderLineChart(canvasId, labels, data, label = 'Aktivitas', color = '#166534') {
     const ctx = document.getElementById(canvasId);
     if (!ctx) return;
@@ -60,6 +62,7 @@ window.renderLineChart = function renderLineChart(canvasId, labels, data, label 
     });
 };
 
+// Helper Chart.js untuk grafik donat distribusi kategori
 window.renderDoughnutChart = function renderDoughnutChart(canvasId, labels, data) {
     const ctx = document.getElementById(canvasId);
     if (!ctx) return;
